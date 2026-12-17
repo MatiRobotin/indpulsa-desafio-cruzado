@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desafío cruzado de gerencias</title>
-<meta name="claude:search" content="Página para dirigir un desafío cruzado entre las cinco gerencias del equipo organizador de IndPulsa 2027: cada gerencia actúa como empresa con un problema ficticio de su área (hay tres casos por gerencia para rotar), un sorteo asigna quién resuelve el problema de quién, y siguen fases de entrevista, diseño con reparto de tareas, pitch de 3 minutos (problema, solución y equipo) y evaluación con rúbrica. Incluye casos editables, cronómetro, rúbrica ponderada, marcador, ideas adoptadas y resumen para copiar. Estilo game show sobre azul medianoche.">
+<meta name="claude:search" content="Página para dirigir un desafío cruzado entre las cinco gerencias del equipo organizador de IndPulsa 2027: cada gerencia actúa como empresa con un problema ficticio de su área, un sorteo asigna quién resuelve el problema de quién, y siguen fases de entrevista, diseño con reparto de tareas, pitch de 3 minutos (problema, solución y equipo) y evaluación con rúbrica. Incluye casos editables, cronómetro, rúbrica ponderada, marcador, ideas adoptadas y resumen para copiar. Estilo game show sobre azul medianoche.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
@@ -130,29 +130,13 @@ const V=[
  {id:'diseno',t:'4 · Diseño',m:20,f:'Se presentan, arman la solución y se reparten las tareas'},
  {id:'pitches',t:'5 · Pitches',m:25,f:'3 minutos de pitch (problema, solución y equipo) y 2 de preguntas'},
  {id:'resultados',t:'6 · Resultados',m:6,f:'Podio e ideas que se quedan para 2027'}];
-const BANK={
- log:[
-  {q:'A 48 horas del congreso, la Facultad avisa que el auditorio queda cerrado por una filtración en el techo. ¿Dónde y cómo hacemos el congreso sin cambiar la fecha?',d:'190 inscritos, 5 días y 4 actividades al mismo tiempo el miércoles.',r:'No se puede salir del campus ni gastar más de $300.000 extra.'},
-  {q:'El día anterior a la visita a plantas, la empresa de buses cancela el viaje. ¿Cómo llevamos a 60 estudiantes a dos plantas a las 08:00?',d:'Las plantas están a 25 km y cada una recibe máximo 30 personas.',r:'Todos viajan con seguro y vuelven antes de las 13:00.'},
-  {q:'El sponsor principal se retira a un mes del congreso y faltan $1.500.000. ¿Cómo cerramos la brecha?',d:'Ese aporte pagaba el coffee break de los 5 días.',r:'No se puede subir el precio de las entradas ya vendidas.'}],
- mej:[
-  {q:'Al final del día 2, una encuesta rápida dice que 4 de cada 10 participantes no ven relación entre las charlas y los desafíos. ¿Qué cambiamos para los días 3, 4 y 5?',d:'Quedan 9 charlas y 2 talleres en el programa.',r:'No se puede cancelar a ningún charlista.'},
-  {q:'Termina el congreso y nadie dejó escrito cómo se hizo nada: el equipo del próximo año parte de cero. ¿Cómo diseñamos un traspaso que alguien quiera usar?',d:'15 personas, 5 gerencias y cientos de correos y chats sueltos.',r:'Hacerlo no puede tomar más de 1 hora por gerencia.'},
-  {q:'El día 1 salen 30 credenciales con el nombre mal escrito y dos gerencias se culpan entre ellas. ¿Cómo lo arreglamos hoy y cómo evitamos que vuelva a pasar?',d:'Las credenciales se imprimen fuera y tardan 2 días.',r:'Sin buscar culpables.'}],
- ti:[
-  {q:'La web se cae justo cuando abre la preventa 1, con 300 personas intentando comprar. ¿Qué hacemos en la próxima hora y qué cambiamos para que no vuelva a pasar?',d:'La preventa dura 72 horas y tiene 80 cupos.',r:'No se puede perder ninguna venta.'},
-  {q:'Una empresa acepta traer un desafío solo si los datos de su planta no salen del congreso. ¿Cómo se los entregamos a 8 equipos?',d:'Son 2 GB de planillas y fotos de la operación.',r:'Los estudiantes trabajan con sus propios computadores.'},
-  {q:'Diez minutos antes del pitch final se caen el wifi y el proyector del auditorio. ¿Cómo hacemos los 8 pitches?',d:'El jurado tiene que irse a las 13:00 en punto.',r:'Ningún equipo puede quedar en desventaja frente a otro.'}],
- rel:[
-  {q:'Una empresa confirmada se baja del desafío a 2 semanas del congreso, y 30 estudiantes ya eligieron su problema. ¿Qué hacemos?',d:'Quedan 4 empresas confirmadas, con unos 30 estudiantes cada una.',r:'Ningún estudiante pierde su cupo.'},
-  {q:'Un CEO muy conocido acepta venir, pero solo tiene 20 minutos el jueves a las 08:00. ¿Cómo convertimos esos 20 minutos en el momento más recordado del congreso?',d:'A esa hora suelen llegar menos de 40 personas.',r:'No se puede mover la hora.'},
-  {q:'Dos empresas que compiten entre sí quieren ser el sponsor principal y ninguna acepta compartir el título. ¿Cómo nos quedamos con las dos?',d:'Cada una ofrece $2.000.000.',r:'Sin mentirle a ninguna de las dos.'}],
- mkt:[
-  {q:'Un día antes de que cierre la venta general, se vuelve viral el video de un participante del año pasado quejándose del congreso. ¿Cómo respondemos?',d:'12.000 vistas en 6 horas.',r:'Sin borrar el video ni discutir en los comentarios.'},
-  {q:'Quedan 7 días de venta y faltan 80 entradas. ¿Qué campaña hacemos?',d:'La última semana se vendieron solo 5 entradas.',r:'Presupuesto máximo de $100.000.'},
-  {q:'Los estudiantes de primer año creen que el congreso es solo para los de último año. ¿Cómo los convencemos de venir?',d:'Solo 8 de cada 100 inscritos son de primer o segundo año.',r:'El mensaje tiene que caber en una historia de Instagram.'}]};
-const P0=Object.fromEntries(Object.entries(BANK).map(([k,v])=>[k,v[0]]));
-const OLD=['El coffee break fue el mayor gasto de 2026.','La encuesta de satisfacción llega al final','Cada actividad registra asistencia y el certificado','Queremos sumar 3 empresas nuevas','¿Cómo vendemos las 192 entradas'];
+const P0={
+ log:{q:'A 48 horas del congreso, la Facultad avisa que el auditorio queda cerrado por una filtración en el techo. ¿Dónde y cómo hacemos el congreso sin cambiar la fecha?',d:'190 inscritos, 5 días y 4 actividades al mismo tiempo el miércoles.',r:'No se puede salir del campus ni gastar más de $300.000 extra.'},
+ mej:{q:'Termina el congreso y nadie dejó escrito cómo se hizo nada: el equipo del próximo año parte de cero. ¿Cómo diseñamos un traspaso que alguien quiera usar?',d:'15 personas, 5 gerencias y cientos de correos y chats sueltos.',r:'Hacerlo no puede tomar más de 1 hora por gerencia.'},
+ ti:{q:'La web se cae justo cuando abre la preventa 1, con 300 personas intentando comprar. ¿Qué hacemos en la próxima hora y qué cambiamos para que no vuelva a pasar?',d:'La preventa dura 72 horas y tiene 80 cupos.',r:'No se puede perder ninguna venta.'},
+ rel:{q:'Una empresa confirmada se baja del desafío a 2 semanas del congreso, y 30 estudiantes ya eligieron su problema. ¿Qué hacemos?',d:'Quedan 4 empresas confirmadas, con unos 30 estudiantes cada una.',r:'Ningún estudiante pierde su cupo.'},
+ mkt:{q:'Quedan 7 días de venta y faltan 80 entradas. ¿Qué campaña hacemos?',d:'La última semana se vendieron solo 5 entradas.',r:'Presupuesto máximo de $100.000.'}};
+const OLD=['El día anterior a la visita a plantas, l','El sponsor principal se retira a un mes ','Al final del día 2, una encuesta rápida ','El día 1 salen 30 credenciales con el no','Una empresa acepta traer un desafío solo','Diez minutos antes del pitch final se ca','Un CEO muy conocido acepta venir, pero s','Dos empresas que compiten entre sí quier','Un día antes de que cierre la venta gene','Los estudiantes de primer año creen que ','El coffee break fue el mayor gasto de 2026.','La encuesta de satisfacción llega al final','Cada actividad registra asistencia y el certificado','Queremos sumar 3 empresas nuevas','¿Cómo vendemos las 192 entradas'];
 const RUB=[
  {id:'pro',t:'Entendió el problema',h:'Minuto 1: encontró la causa raíz y la mostró con un dato',w:20},
  {id:'sol',t:'Solución',h:'Minuto 2: resuelve la causa, no el síntoma, y dice qué número cambia',w:25},
@@ -165,7 +149,7 @@ const MOM=[
  {s:420,t:'Plan del equipo',h:'El mapa del equipo: quién hace qué, los 3 primeros pasos y cómo se coordinan.'},
  {s:120,t:'Ensayo',h:'Un ensayo cronometrado del pitch completo.'}];
 const KEY='indpulsa-desafio-cruzado-1';
-const blank=()=>({v:'inicio',P:JSON.parse(JSON.stringify(P0)),pi:{},ed:null,pairs:null,order:null,cur:0,sc:{},idea:{},ad:{},tm:{end:0,left:60},conf:false});
+const blank=()=>({v:'inicio',P:JSON.parse(JSON.stringify(P0)),ed:null,pairs:null,order:null,cur:0,sc:{},idea:{},ad:{},tm:{end:0,left:60},conf:false});
 let S=blank();
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -209,7 +193,7 @@ inicio:()=>`<div class="card"><h2>Desafío cruzado: cada gerencia es la empresa 
  <div class="row" style="margin-top:20px"><button class="pri" data-a="nav" data-x="problemas">Empezar</button><span class="k">Unos 65 minutos en total, más 5 de bienvenida.</span></div></div>
  <div class="two"><div class="card"><h3>Antes de la reunión</h3><ul class="rules">
  <li>Los problemas son ficticios: crisis inventadas del congreso, una por gerencia. Los números tampoco son datos reales.</li>
- <li>Hay 3 casos por gerencia. En la fase 1 se puede cambiar cada uno, sortearlos todos o editarlos.</li>
+ <li>Hay un caso por gerencia. Si algún gerente quiere ajustarlo, se puede editar en la fase 1.</li>
  <li>Conviene que cada gerente lea el suyo antes, para presentarlo con convicción.</li></ul></div>
  <div class="card"><h3>Qué preparar</h3><ul class="rules">
  <li>Proyector con esta página abierta.</li>
@@ -217,13 +201,13 @@ inicio:()=>`<div class="card"><h2>Desafío cruzado: cada gerencia es la empresa 
  <li>La hoja del mapa del equipo impresa, una por mesa.</li>
  <li>Un premio simbólico para la gerencia ganadora.</li>
  <li>Alguien que tome nota de las ideas adoptadas.</li></ul></div></div>`,
-problemas:()=>head('problemas',`<p class="lead" style="margin-top:12px">Cada gerente tiene 1 minuto para presentar su problema como si fuera una empresa que llega al congreso.</p><p class="k">Todos los casos y sus números son inventados.</p>${S.pairs?'<p class="k">Después del sorteo los problemas solo se pueden editar.</p>':'<button data-a="mix">Sortear un caso para cada gerencia</button>'}`)+
+problemas:()=>head('problemas',`<p class="lead" style="margin-top:12px">Cada gerente tiene 1 minuto para presentar su problema como si fuera una empresa que llega al congreso.</p><p class="k">Todos los casos y sus números son inventados.</p>`)+
  `<div class="two"><div class="card list"><h3>Los cinco problemas ficticios</h3>${G.map(g=>S.ed===g.id?`<div class="prob" style="--c:${g.c}"><div class="who">${esc(g.n)}</div>
   <label>Problema (una pregunta)<textarea id="pq-${g.id}" data-f="q" data-g="${g.id}">${esc(S.P[g.id].q)}</textarea></label>
   <label>Dato que lo dimensiona<textarea id="pd-${g.id}" data-f="d" data-g="${g.id}">${esc(S.P[g.id].d)}</textarea></label>
   <label>Condición que la solución debe cumplir<textarea id="pr-${g.id}" data-f="r" data-g="${g.id}">${esc(S.P[g.id].r)}</textarea></label>
   <div class="row"><button class="pri" data-a="ed" data-x="">Listo</button><button data-a="def" data-x="${g.id}">Deshacer mis cambios</button></div></div>`
-  :probCard(g)+`<div class="row" style="margin-top:-4px">${S.pairs?'':`<button data-a="nx" data-x="${g.id}">Otro problema (${(S.pi[g.id]||0)+1} de ${BANK[g.id].length})</button>`}<button data-a="ed" data-x="${g.id}">Editar</button></div>`).join('')}</div>
+  :probCard(g)+`<div class="row" style="margin-top:-4px"><button data-a="ed" data-x="${g.id}">Editar el problema de ${esc(g.s)}</button></div>`).join('')}</div>
  <div style="display:grid;gap:20px;align-content:start">${timer([[60,'1 min'],[30,'30 s']])}
  <div class="card"><h3>Un buen problema</h3><ul class="rules"><li>Es una pregunta abierta, no una tarea.</li><li>Trae un dato que muestra el tamaño del problema.</li><li>Pone una condición: lo que la solución no puede romper.</li><li>Se puede resolver en 15 minutos con una hoja y un plumón.</li></ul></div></div></div>`,
 sorteo:()=>head('sorteo')+`<div class="card">${S.pairs?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Así quedó</h3>${Object.keys(S.sc).length?'':'<button data-a="draw">Volver a sortear</button>'}</div>
@@ -309,9 +293,7 @@ const A={
  nav:x=>{S.v=x;S.ed=null;try{if(location.hash!=='#'+x)location.hash=x}catch(e){}if(PRE[x]&&!S.tm.end)S.tm={end:0,left:PRE[x],d:PRE[x]};window.scrollTo(0,0)},
  reset:()=>{if(S.conf){const v=S.v;S=blank();S.v=v}else S.conf=true},
  ed:x=>{S.ed=x||null},
- def:x=>{S.P[x]={...BANK[x][S.pi[x]||0]}},
- nx:x=>{S.pi[x]=((S.pi[x]||0)+1)%BANK[x].length;S.P[x]={...BANK[x][S.pi[x]]};S.ed=null},
- mix:()=>{G.forEach(g=>{S.pi[g.id]=Math.floor(Math.random()*BANK[g.id].length);S.P[g.id]={...BANK[g.id][S.pi[g.id]]}});S.ed=null},
+ def:x=>{S.P[x]={...P0[x]}},
  draw:()=>{let a;do{a=shuffle(G.map(g=>g.id))}while(a.some((x,i)=>x===G[i].id));S.pairs=a;S.order=shuffle(G.map(g=>g.id));S.cur=0;S.sc={};S.ad={}},
  cur:x=>{S.cur=Math.min(4,Math.max(0,S.cur+(+x)));S.tm={end:0,left:180,d:180}},
  sc:x=>{const[id,c,v]=x.split(':'),o=S.sc[id]||(S.sc[id]={});o[c]===+v?delete o[c]:o[c]=+v},
