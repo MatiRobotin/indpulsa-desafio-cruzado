@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desafío cruzado de gerencias</title>
-<meta name="claude:search" content="Página para dirigir un desafío cruzado entre las cinco gerencias del equipo organizador de IndPulsa 2027: cada gerencia actúa como empresa con un problema ficticio de su área, un sorteo asigna quién resuelve el problema de quién, y siguen fases de entrevista, diseño con reparto de tareas, pitch de 3 minutos (problema, solución y equipo) y evaluación con rúbrica. Incluye casos editables, cronómetro, rúbrica ponderada, marcador, ideas adoptadas y resumen para copiar. Estilo game show sobre azul medianoche.">
+<title>Desafío de gerencias</title>
+<meta name="claude:search" content="Página para dirigir un desafío entre las cinco gerencias del equipo organizador de IndPulsa 2027: cada gerencia recibe un problema ficticio de su propia área, se organiza en equipo para resolverlo y presenta un pitch de 3 minutos (problema, solución y equipo) ante otra gerencia que hace de jurado por sorteo. Incluye problemas editables, cronómetro, mapa del equipo, rúbrica ponderada, marcador, podio y resumen para copiar. Estilo game show sobre azul medianoche.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
@@ -57,16 +57,20 @@ ul.rules{margin:0;padding-left:20px;display:grid;gap:6px}
 .prob dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
 .prob dt{color:var(--mut)}.prob dd{margin:0}
 .list{display:grid;gap:12px}
-.canvas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.canvas{grid-template-columns:minmax(0,1fr)}}
-.canvas div{background:#fff;color:var(--bg);border-radius:12px;padding:16px;min-height:150px}
+.canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.canvas{grid-template-columns:minmax(0,1fr)}}
+.canvas div{background:#fff;color:var(--bg);border-radius:12px;padding:16px}
 .canvas b{font:800 20px/1.1 Aptos,"Inter Tight",sans-serif;display:block;margin-bottom:6px}
-.canvas.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.canvas.c3 div{min-height:0}
-@media(max-width:700px){.canvas.c3{grid-template-columns:minmax(0,1fr)}}
-.canvas div.hl{background:var(--acc);color:#fff}.canvas div.hl span{color:#fff}
-.moments{display:grid;gap:8px}.mom{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;text-align:left;background:var(--pn2)}.mom .n{grid-row:span 2;font:800 28px/1 Aptos,"Inter Tight",sans-serif;color:var(--acc)}.mom .m{color:var(--mut);font-size:14px;font-weight:400}
-.scroll{overflow-x:auto}table.mapa{width:100%;border-collapse:collapse;background:#fff;color:var(--bg);border-radius:12px;overflow:hidden;min-width:520px}.mapa th,.mapa td{border:1px solid #CBD5E1;padding:10px;text-align:left;font-size:15px}.mapa th{background:var(--bg);color:#fff}.mapa td{height:44px}
 .canvas span{font-size:13px;font-weight:600;color:var(--acc)}
+.canvas div.hl{background:var(--acc);color:#fff}.canvas div.hl span{color:#fff}
+.moments{display:grid;gap:8px}
+.mom{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;text-align:left;background:var(--pn2)}
+.mom .n{grid-row:span 2;font:800 28px/1 Aptos,"Inter Tight",sans-serif;color:var(--acc)}
+.mom .m{color:var(--mut);font-size:14px;font-weight:400}
+.scroll{overflow-x:auto}
+table.mapa{width:100%;border-collapse:collapse;background:#fff;color:var(--bg);min-width:520px}
+.mapa th,.mapa td{border:1px solid #CBD5E1;padding:10px;text-align:left;font-size:15px}
+.mapa th{background:var(--bg);color:#fff}.mapa td{height:44px}
 .clock{font:800 clamp(56px,9vw,112px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-2px}
 .clock.zero{color:var(--red)}
 .timer{display:grid;gap:12px;justify-items:start;align-content:start}
@@ -93,7 +97,6 @@ aside{display:grid;gap:12px;align-content:start}
 .pod .nm{font:800 clamp(20px,2.4vw,28px)/1.1 Aptos,"Inter Tight",sans-serif}
 .pod .pt{font:800 clamp(34px,4vw,52px)/1 "Inter Tight",sans-serif}
 .pod .bar{height:14px;margin:8px 0}
-.tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
 .note{font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -101,7 +104,7 @@ aside{display:grid;gap:12px;align-content:start}
 <body>
 <header class="top">
   <div class="logo"><b>Ind</b>Pulsa<i>.</i> 2027</div>
-  <div class="sub">Primera reunión del equipo · Desafío cruzado de gerencias</div>
+  <div class="sub">Primera reunión del equipo · Desafío de gerencias</div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Fases"></nav>
 <main>
@@ -110,7 +113,7 @@ aside{display:grid;gap:12px;align-content:start}
     <h3>Marcador</h3>
     <div id="board" style="display:grid;gap:10px"></div>
     <button id="reset" data-a="reset">Reiniciar todo</button>
-    <p class="note">Puntaje sobre 100 según la rúbrica, más 10 si la gerencia dueña adopta la idea. Todo se guarda en este navegador.</p>
+    <p class="note">Puntaje sobre 100 según la rúbrica. Lo pone la gerencia jurado sorteada. Todo se guarda en este navegador.</p>
   </aside>
 </main>
 <script>
@@ -124,19 +127,17 @@ const G=[
 const gn=id=>G.find(g=>g.id===id);
 const V=[
  {id:'inicio',t:'Inicio'},
- {id:'problemas',t:'1 · Problemas',m:6,f:'Cada gerencia presenta su problema como si fuera una empresa'},
- {id:'sorteo',t:'2 · Sorteo',m:2,f:'Se decide quién resuelve qué y el orden de los pitches'},
- {id:'entrevista',t:'3 · Entrevista',m:6,f:'Los equipos interrogan a la «empresa» dueña del problema'},
- {id:'diseno',t:'4 · Diseño',m:20,f:'Se presentan, arman la solución y se reparten las tareas'},
- {id:'pitches',t:'5 · Pitches',m:25,f:'3 minutos de pitch (problema, solución y equipo) y 2 de preguntas'},
- {id:'resultados',t:'6 · Resultados',m:6,f:'Podio e ideas que se quedan para 2027'}];
+ {id:'problemas',t:'1 · Problemas',m:5,f:'Cada gerente lee el problema de su gerencia'},
+ {id:'sorteo',t:'2 · Sorteo',m:2,f:'Orden de los pitches y gerencia jurado de cada una'},
+ {id:'diseno',t:'3 · Diseño',m:20,f:'Se presentan, arman la solución y se reparten las tareas'},
+ {id:'pitches',t:'4 · Pitches',m:25,f:'3 minutos de pitch (problema, solución y equipo) y 2 de preguntas'},
+ {id:'resultados',t:'5 · Resultados',m:5,f:'Podio y resumen'}];
 const P0={
  log:{q:'A 48 horas del congreso, la Facultad avisa que el auditorio queda cerrado por una filtración en el techo. ¿Dónde y cómo hacemos el congreso sin cambiar la fecha?',d:'190 inscritos, 5 días y 4 actividades al mismo tiempo el miércoles.',r:'No se puede salir del campus ni gastar más de $300.000 extra.'},
  mej:{q:'Termina el congreso y nadie dejó escrito cómo se hizo nada: el equipo del próximo año parte de cero. ¿Cómo diseñamos un traspaso que alguien quiera usar?',d:'15 personas, 5 gerencias y cientos de correos y chats sueltos.',r:'Hacerlo no puede tomar más de 1 hora por gerencia.'},
  ti:{q:'La web se cae justo cuando abre la preventa 1, con 300 personas intentando comprar. ¿Qué hacemos en la próxima hora y qué cambiamos para que no vuelva a pasar?',d:'La preventa dura 72 horas y tiene 80 cupos.',r:'No se puede perder ninguna venta.'},
  rel:{q:'Una empresa confirmada se baja del desafío a 2 semanas del congreso, y 30 estudiantes ya eligieron su problema. ¿Qué hacemos?',d:'Quedan 4 empresas confirmadas, con unos 30 estudiantes cada una.',r:'Ningún estudiante pierde su cupo.'},
  mkt:{q:'Quedan 7 días de venta y faltan 80 entradas. ¿Qué campaña hacemos?',d:'La última semana se vendieron solo 5 entradas.',r:'Presupuesto máximo de $100.000.'}};
-const OLD=['El día anterior a la visita a plantas, l','El sponsor principal se retira a un mes ','Al final del día 2, una encuesta rápida ','El día 1 salen 30 credenciales con el no','Una empresa acepta traer un desafío solo','Diez minutos antes del pitch final se ca','Un CEO muy conocido acepta venir, pero s','Dos empresas que compiten entre sí quier','Un día antes de que cierre la venta gene','Los estudiantes de primer año creen que ','El coffee break fue el mayor gasto de 2026.','La encuesta de satisfacción llega al final','Cada actividad registra asistencia y el certificado','Queremos sumar 3 empresas nuevas','¿Cómo vendemos las 192 entradas'];
 const RUB=[
  {id:'pro',t:'Entendió el problema',h:'Minuto 1: encontró la causa raíz y la mostró con un dato',w:20},
  {id:'sol',t:'Solución',h:'Minuto 2: resuelve la causa, no el síntoma, y dice qué número cambia',w:25},
@@ -148,18 +149,16 @@ const MOM=[
  {s:480,t:'Problema y solución',h:'Diagnóstico, causa raíz, la solución y el número que cambiaría.'},
  {s:420,t:'Plan del equipo',h:'El mapa del equipo: quién hace qué, los 3 primeros pasos y cómo se coordinan.'},
  {s:120,t:'Ensayo',h:'Un ensayo cronometrado del pitch completo.'}];
-const KEY='indpulsa-desafio-cruzado-1';
-const blank=()=>({v:'inicio',P:JSON.parse(JSON.stringify(P0)),ed:null,pairs:null,order:null,cur:0,sc:{},idea:{},ad:{},tm:{end:0,left:60},conf:false});
+const KEY='indpulsa-desafio-gerencias-1',OLDKEY='indpulsa-desafio-cruzado-1';
+const blank=()=>({v:'inicio',P:JSON.parse(JSON.stringify(P0)),ed:null,jury:null,order:null,cur:0,sc:{},idea:{},tm:{end:0,left:60},conf:false});
 let S=blank();
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dot=c=>`<i class="dot" style="background:${c}"></i>`;
-const owner=id=>S.pairs?gn(S.pairs[G.findIndex(g=>g.id===id)]):null;
-const solver=oid=>S.pairs?G[S.pairs.indexOf(oid)]:null;
+const juryOf=id=>S.jury?gn(S.jury[G.findIndex(g=>g.id===id)]):null;
 const nCrit=id=>RUB.filter(c=>(S.sc[id]||{})[c.id]).length;
-const rub=id=>Math.round(RUB.reduce((a,c)=>a+c.w*((S.sc[id]||{})[c.id]||0),0)/5);
-const tot=id=>rub(id)+(S.ad[id]?10:0);
+const tot=id=>Math.round(RUB.reduce((a,c)=>a+c.w*((S.sc[id]||{})[c.id]||0),0)/5);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const left=()=>S.tm.end?Math.max(0,(S.tm.end-Date.now())/1000):S.tm.left;
 
@@ -173,35 +172,33 @@ function head(id,extra=''){
   const r=V.find(x=>x.id===id);
   return `<div class="card"><span class="k">${r.m} min · ${r.f}</span><h2 style="margin-top:8px">${r.t.replace(/^\d · /,'')}</h2>${extra}</div>`;
 }
-const needDraw=`<div class="card"><h3>Primero hay que sortear</h3><p>Todavía no se sabe qué gerencia resuelve cada problema.</p><button class="pri" data-a="nav" data-x="sorteo">Ir al sorteo</button></div>`;
-function probCard(o,s){
-  const p=S.P[o.id];
-  return `<div class="prob" style="--c:${(s||o).c}">
-   <div class="who">${s?`${esc(s.n)} <em>resuelve el problema de</em> ${esc(o.n)}`:esc(o.n)}</div>
+const needDraw=`<div class="card"><h3>Primero hay que sortear</h3><p>Todavía no está el orden de los pitches ni la gerencia jurado de cada una.</p><button class="pri" data-a="nav" data-x="sorteo">Ir al sorteo</button></div>`;
+function probCard(g){
+  const p=S.P[g.id];
+  return `<div class="prob" style="--c:${g.c}"><div class="who">${esc(g.n)}</div>
    <div class="q">${esc(p.q)}</div>
    <dl><dt>Dato</dt><dd>${esc(p.d)}</dd><dt>Condición</dt><dd>${esc(p.r)}</dd></dl></div>`;
 }
 
 const views={
-inicio:()=>`<div class="card"><h2>Desafío cruzado: cada gerencia es la empresa de otra</h2>
- <p class="lead" style="margin-top:14px">Es el congreso en pequeño. Cada gerencia recibe un problema ficticio de su área, lo presenta como si fuera una empresa, y otra gerencia lo resuelve con un pitch de 3 minutos: problema, solución y cómo se organiza el equipo. Ese último minuto es el que más pesa, porque el objetivo es que cada equipo converse quién hace qué y se conozca.</p>
+inicio:()=>`<div class="card"><h2>Desafío de gerencias: cada equipo resuelve su propia crisis</h2>
+ <p class="lead" style="margin-top:14px">Es el congreso en pequeño. Cada gerencia recibe un problema ficticio de su propia área, se organiza para resolverlo y lo presenta en un pitch de 3 minutos: problema, solución y equipo. El último minuto es el que más pesa, porque el objetivo es que cada equipo converse quién hace qué y se conozca.</p>
  <div class="map"><div class="h">En el congreso</div><div class="h"></div><div class="h">Hoy</div>
-  <div>La empresa trae el problema, el terreno y el criterio</div><span>→</span><div>La gerencia dueña presenta su problema, responde preguntas y pone la nota</div>
-  <div>Los estudiantes traen rapidez e ideas nuevas</div><span>→</span><div>Otra gerencia, que mira el problema desde afuera, propone la solución</div>
-  <div>Pitch de 3 minutos ante el jurado</div><span>→</span><div>Pitch de 3 minutos ante la gerencia dueña: problema, solución y equipo</div></div>
+  <div>La empresa trae un problema real de su operación</div><span>→</span><div>Cada gerencia recibe un problema ficticio de su propia área</div>
+  <div>Los estudiantes forman un equipo y se reparten el trabajo</div><span>→</span><div>La gerencia se presenta, arma la solución y decide quién hace qué</div>
+  <div>Pitch de 3 minutos ante el jurado</div><span>→</span><div>Pitch de 3 minutos ante otra gerencia, sorteada como jurado</div></div>
  <div class="steps">${V.filter(r=>r.m).map(r=>`<button class="step" data-a="nav" data-x="${r.id}"><span class="n">${r.m}′</span><b>${r.t.replace(/^\d · /,'')}</b><span class="m">${r.f}</span></button>`).join('')}</div>
- <div class="row" style="margin-top:20px"><button class="pri" data-a="nav" data-x="problemas">Empezar</button><span class="k">Unos 65 minutos en total, más 5 de bienvenida.</span></div></div>
+ <div class="row" style="margin-top:20px"><button class="pri" data-a="nav" data-x="problemas">Empezar</button><span class="k">Unos 57 minutos, más 5 de bienvenida.</span></div></div>
  <div class="two"><div class="card"><h3>Antes de la reunión</h3><ul class="rules">
  <li>Los problemas son ficticios: crisis inventadas del congreso, una por gerencia. Los números tampoco son datos reales.</li>
- <li>Hay un caso por gerencia. Si algún gerente quiere ajustarlo, se puede editar en la fase 1.</li>
- <li>Conviene que cada gerente lea el suyo antes, para presentarlo con convicción.</li></ul></div>
+ <li>Si algún gerente quiere ajustar el suyo, se puede editar en la fase 1.</li>
+ <li>Conviene que cada gerente lea su problema antes, para presentarlo con convicción.</li></ul></div>
  <div class="card"><h3>Qué preparar</h3><ul class="rules">
  <li>Proyector con esta página abierta.</li>
  <li>Una mesa por gerencia, con una hoja grande y plumones.</li>
  <li>La hoja del mapa del equipo impresa, una por mesa.</li>
- <li>Un premio simbólico para la gerencia ganadora.</li>
- <li>Alguien que tome nota de las ideas adoptadas.</li></ul></div></div>`,
-problemas:()=>head('problemas',`<p class="lead" style="margin-top:12px">Cada gerente tiene 1 minuto para presentar su problema como si fuera una empresa que llega al congreso.</p><p class="k">Todos los casos y sus números son inventados.</p>`)+
+ <li>Un premio simbólico para la gerencia ganadora.</li></ul></div></div>`,
+problemas:()=>head('problemas',`<p class="lead" style="margin-top:12px">Cada gerente lee en voz alta el problema de su gerencia, en 1 minuto, para que toda la sala conozca los cinco. Cada gerencia resuelve el suyo.</p><p class="k">Todos los casos y sus números son inventados.</p>`)+
  `<div class="two"><div class="card list"><h3>Los cinco problemas ficticios</h3>${G.map(g=>S.ed===g.id?`<div class="prob" style="--c:${g.c}"><div class="who">${esc(g.n)}</div>
   <label>Problema (una pregunta)<textarea id="pq-${g.id}" data-f="q" data-g="${g.id}">${esc(S.P[g.id].q)}</textarea></label>
   <label>Dato que lo dimensiona<textarea id="pd-${g.id}" data-f="d" data-g="${g.id}">${esc(S.P[g.id].d)}</textarea></label>
@@ -209,26 +206,16 @@ problemas:()=>head('problemas',`<p class="lead" style="margin-top:12px">Cada ger
   <div class="row"><button class="pri" data-a="ed" data-x="">Listo</button><button data-a="def" data-x="${g.id}">Deshacer mis cambios</button></div></div>`
   :probCard(g)+`<div class="row" style="margin-top:-4px"><button data-a="ed" data-x="${g.id}">Editar el problema de ${esc(g.s)}</button></div>`).join('')}</div>
  <div style="display:grid;gap:20px;align-content:start">${timer([[60,'1 min'],[30,'30 s']])}
- <div class="card"><h3>Un buen problema</h3><ul class="rules"><li>Es una pregunta abierta, no una tarea.</li><li>Trae un dato que muestra el tamaño del problema.</li><li>Pone una condición: lo que la solución no puede romper.</li><li>Se puede resolver en 15 minutos con una hoja y un plumón.</li></ul></div></div></div>`,
-sorteo:()=>head('sorteo')+`<div class="card">${S.pairs?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Así quedó</h3>${Object.keys(S.sc).length?'':'<button data-a="draw">Volver a sortear</button>'}</div>
- <div class="list">${S.order.map((id,i)=>{const s=gn(id),o=owner(id);return `<div class="prob" style="--c:${s.c}"><span class="k">Pitch ${i+1}</span><div class="who">${esc(s.n)} <em>resuelve el problema de</em> ${esc(o.n)}</div><div>${esc(S.P[o.id].q)}</div></div>`}).join('')}</div>
- <div class="row" style="margin-top:16px"><button class="pri" data-a="nav" data-x="entrevista">Pasar a la entrevista</button><button data-a="copy" data-x="pairs">Copiar para WhatsApp</button><span class="k" id="copied"></span></div>`
- :`<h3>Sorteo de problemas</h3><p class="lead">Nadie resuelve su propio problema. El orden de los pitches también se sortea.</p><button class="pri" data-a="draw">Sortear</button>`}</div>`,
-entrevista:()=>!S.pairs?head('entrevista')+needDraw:head('entrevista')+`<div class="two"><div class="card"><h3>Quién visita a quién</h3>
- <p>Cada gerencia manda a 1 o 2 personas a la mesa del equipo que resuelve su problema. Ellas hacen de «empresa»: responden, pero no resuelven. Como el caso es ficticio, pueden inventar detalles, siempre que sean coherentes con el problema.</p>
- <div class="list">${G.map(o=>{const s=solver(o.id);return `<div class="row chip">${dot(o.c)}<b>${esc(o.s)}</b> manda gente a la mesa de ${dot(s.c)}<b>${esc(s.s)}</b></div>`}).join('')}</div></div>
- ${timer([[360,'6 min'],[180,'3 min']])}</div>
- <div class="card"><h3>Preguntas que conviene hacer</h3><ul class="rules">
- <li>¿Dónde duele más: en qué momento del congreso se nota el problema?</li>
- <li>¿Qué ya intentaron y por qué no bastó?</li>
- <li>¿Qué no se puede cambiar, sí o sí?</li>
- <li>¿Cómo sabrían, con un número, que el problema está resuelto?</li>
- <li>¿Quién tendría que hacer la solución y cuánto tiempo tiene?</li></ul></div>`,
-diseno:()=>!S.pairs?head('diseno')+needDraw:head('diseno',`<p class="lead" style="margin-top:12px">Lo más importante no es solo la idea: es cómo se organiza el equipo para sacarla adelante. Conversen qué hace cada uno; así se conocen.</p>`)+`<div class="two">
- <div class="card"><h3>Los 20 minutos, en cuatro momentos</h3><div class="moments">${MOM.map((m,i)=>`<button class="mom" data-a="tset" data-x="${m.s}"><span class="n">${m.s/60}′</span><b>${m.t}</b><span class="m">${m.h}</span></button>`).join('')}</div>
+ <div class="card"><h3>Un buen problema</h3><ul class="rules"><li>Es una pregunta abierta, no una tarea.</li><li>Trae un dato que muestra el tamaño del problema.</li><li>Pone una condición: lo que la solución no puede romper.</li><li>Se puede resolver en 20 minutos con una hoja y un plumón.</li></ul></div></div></div>`,
+sorteo:()=>head('sorteo')+`<div class="card">${S.jury?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Así quedó</h3>${Object.keys(S.sc).length?'':'<button data-a="draw">Volver a sortear</button>'}</div>
+ <div class="list">${S.order.map((id,i)=>{const g=gn(id),j=juryOf(id);return `<div class="prob" style="--c:${g.c}"><span class="k">Pitch ${i+1}</span><div class="who">${esc(g.n)} <em>presenta ante el jurado de</em> ${esc(j.n)}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="pri" data-a="nav" data-x="diseno">Pasar al diseño</button><button data-a="copy" data-x="order">Copiar para WhatsApp</button><span class="k" id="copied"></span></div>`
+ :`<h3>Orden y jurados</h3><p class="lead">Se sortea el orden de los pitches y qué gerencia evalúa a cada una. Ninguna se evalúa a sí misma, y cada gerencia es jurado de una sola.</p><button class="pri" data-a="draw">Sortear</button>`}</div>`,
+diseno:()=>head('diseno',`<p class="lead" style="margin-top:12px">Lo más importante no es solo la idea: es cómo se organiza el equipo para sacarla adelante. Conversen qué hace cada uno; así se conocen.</p>`)+`<div class="two">
+ <div class="card"><h3>Los 20 minutos, en cuatro momentos</h3><div class="moments">${MOM.map(m=>`<button class="mom" data-a="tset" data-x="${m.s}"><span class="n">${m.s/60}′</span><b>${m.t}</b><span class="m">${m.h}</span></button>`).join('')}</div>
  <p class="k" style="margin-top:10px">Toca un momento para cargar su tiempo en el cronómetro.</p></div>
  ${timer([[1200,'20 min'],[180,'3 min'],[480,'8 min'],[420,'7 min'],[120,'2 min']])}</div>
- <div class="card"><h3>El pitch dura 3 minutos: uno por bloque</h3><div class="canvas c3">
+ <div class="card"><h3>El pitch dura 3 minutos: uno por bloque</h3><div class="canvas">
  <div><span>Minuto 1</span><b>Problema</b>¿Qué duele, cuál es la causa raíz y qué dato lo muestra?</div>
  <div><span>Minuto 2</span><b>Solución</b>¿Qué proponen, cómo funciona y qué número cambia?</div>
  <div class="hl"><span>Minuto 3 · pesa 30 % de la nota</span><b>Equipo</b>Cada integrante dice «Soy ___ y me encargo de ___». Después, los primeros pasos y cómo se coordinan.</div></div></div>
@@ -237,38 +224,38 @@ diseno:()=>!S.pairs?head('diseno')+needDraw:head('diseno',`<p class="lead" style
  <tbody>${[0,1,2].map(()=>'<tr><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table></div>
  <ul class="rules" style="margin-top:14px"><li>Cada persona tiene una tarea concreta, que calce con lo que sabe hacer o con lo que quiere aprender.</li>
  <li>Definan quién lidera, cómo se comunican y cada cuánto se juntan.</li>
- <li>Escriban los 3 primeros pasos con fecha. Si la gerencia dueña adopta la idea, ese es el plan de verdad.</li></ul></div>
- <div class="card list"><h3>Recordatorio de los problemas</h3>${S.order.map(id=>probCard(owner(id),gn(id))).join('')}</div>`,
+ <li>Escriban los 3 primeros pasos con fecha.</li></ul></div>
+ <div class="card list"><h3>Recordatorio de los problemas</h3>${G.map(probCard).join('')}</div>`,
 pitches:()=>{
- if(!S.pairs)return head('pitches')+needDraw;
- const id=S.order[S.cur],s=gn(id),o=owner(id),sc=S.sc[id]||{},n=nCrit(id);
+ if(!S.jury)return head('pitches')+needDraw;
+ const id=S.order[S.cur],g=gn(id),j=juryOf(id),sc=S.sc[id]||{},n=nCrit(id);
  return `<div class="card"><span class="k">Pitch ${S.cur+1} de 5 · 3 minutos de pitch y 2 de preguntas</span>
- <h2 style="margin-top:8px" class="chip">${dot(s.c)} ${esc(s.n)}</h2>
- <p class="lead" style="margin-top:10px">Resuelve el problema de ${esc(o.n)}: ${esc(S.P[o.id].q)}</p>
- <label style="margin-top:8px">Nombre de la idea, en una frase<input id="idea" data-i="${id}" value="${esc(S.idea[id]||'')}" placeholder="Por ejemplo: «Asistencia con QR rotativo por sala»"></label>
- <div class="canvas c3" id="segs" style="margin-top:16px"><div><span>Minuto 1</span><b>Problema</b></div><div><span>Minuto 2</span><b>Solución</b></div><div><span>Minuto 3</span><b>Equipo</b>Cada integrante: «Soy ___ y me encargo de ___».</div></div>
+ <h2 style="margin-top:8px" class="chip">${dot(g.c)} ${esc(g.n)}</h2>
+ <p class="lead" style="margin-top:10px">${esc(S.P[id].q)}</p>
+ <label style="margin-top:8px">Nombre de la idea, en una frase<input id="idea" data-i="${id}" value="${esc(S.idea[id]||'')}" placeholder="Por ejemplo: «Congreso repartido en tres salas del campus»"></label>
+ <div class="canvas" id="segs" style="margin-top:16px"><div><span>Minuto 1</span><b>Problema</b></div><div><span>Minuto 2</span><b>Solución</b></div><div><span>Minuto 3</span><b>Equipo</b>Cada integrante: «Soy ___ y me encargo de ___».</div></div>
  <div class="row" style="margin-top:16px"><button data-a="cur" data-x="-1" ${S.cur?'':'disabled'}>Pitch anterior</button>${S.cur<4?`<button class="${n===RUB.length?'pri':''}" data-a="cur" data-x="1">Siguiente pitch</button>`:`<button class="${n===RUB.length?'pri':''}" data-a="nav" data-x="resultados">Ver resultados</button>`}</div></div>
- <div class="two"><div class="card"><h3>Evalúa ${esc(o.n)}</h3><p class="k">La gerencia dueña conversa y da una nota de 1 a 5 por criterio. Entre paréntesis, el peso de la rúbrica 2026.</p>
+ <div class="two"><div class="card"><h3 class="chip">Jurado: ${dot(j.c)} ${esc(j.n)}</h3><p class="k">La gerencia jurado conversa y da una nota de 1 a 5 por criterio. Entre paréntesis, el peso de cada uno.</p>
  <div class="rub">${RUB.map(c=>`<div class="r"><div><b>${c.t} (${c.w} %)</b><small>${c.h}</small></div><div class="bs">${[1,2,3,4,5].map(v=>`<button class="${sc[c.id]===v?'on':''}" data-a="sc" data-x="${id}:${c.id}:${v}" aria-label="${c.t}: ${v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
- <div class="tot" style="margin-top:16px"><span class="big">${tot(id)}</span><span class="k">${n<RUB.length?(RUB.length-n===1?'falta 1 criterio · ':`faltan ${RUB.length-n} criterios · `):''}rúbrica ${rub(id)}/100${S.ad[id]?' + 10 por adopción':''}</span></div>
- <div class="row" style="margin-top:12px"><button class="${S.ad[id]?'red':''}" data-a="ad" data-x="${id}">${S.ad[id]?'Idea adoptada: +10':'La adoptamos para 2027 (+10)'}</button></div></div>
+ <div class="tot" style="margin-top:16px"><span class="big">${tot(id)}</span><span class="k">${n<RUB.length?(RUB.length-n===1?'falta 1 criterio · ':`faltan ${RUB.length-n} criterios · `):''}de 100</span></div></div>
  ${timer([[180,'3 min pitch'],[120,'2 min preguntas'],[60,'1 min']])}</div>`},
 resultados:()=>{
- const r=G.map(g=>({...g,t:tot(g.id)})).sort((a,b)=>b.t-a.t),mx=Math.max(1,...r.map(x=>x.t)),ad=G.filter(g=>S.ad[g.id]);
+ const r=G.map(g=>({...g,t:tot(g.id)})).sort((a,b)=>b.t-a.t||((S.sc[b.id]||{}).eq||0)-((S.sc[a.id]||{}).eq||0)||((S.sc[b.id]||{}).sol||0)-((S.sc[a.id]||{}).sol||0)),mx=Math.max(1,...r.map(x=>x.t));
+ const tie=r[0].t&&r[1].t===r[0].t;
  return `<div class="card"><h2>${r[0].t?`Gana ${esc(r[0].n)}`:'Todavía no hay notas'}</h2>
- <p class="lead" style="margin-top:12px">${r[0].t&&r[1].t===r[0].t?'Hay empate: gana la que tenga mejor nota en Plan del equipo; si sigue el empate, en Solución.':`${ad.length} de 5 ideas quedan adoptadas para 2027.`}</p></div>
- <div class="card pod">${r.map((g,i)=>{const o=owner(g.id);return `<div class="r"><div class="pos">${i+1}º</div><div><div class="nm">${esc(g.n)}</div>
+ <p class="lead" style="margin-top:12px">${tie?'Empate en puntaje: el orden lo decide la nota en Plan del equipo y, si sigue el empate, en Solución.':'Resultado final del desafío de gerencias.'}</p></div>
+ <div class="card pod">${r.map((g,i)=>{const j=juryOf(g.id);return `<div class="r"><div class="pos">${i+1}º</div><div><div class="nm">${esc(g.n)}</div>
  <div class="bar"><i style="width:${g.t/mx*100}%;background:${g.c}"></i></div>
- <span class="k">${S.idea[g.id]?'«'+esc(S.idea[g.id])+'» · ':''}${o?'problema de '+esc(o.s):''}</span> ${S.ad[g.id]?'<span class="tag">Adoptada</span>':''}</div><div class="pt">${g.t}</div></div>`}).join('')}</div>
- <div class="card"><h3>Qué se lleva cada gerencia</h3>${ad.length?`<ul class="rules">${ad.map(g=>`<li><b>${esc(owner(g.id).n)}</b> se queda con la idea de ${esc(g.s)}${S.idea[g.id]?': «'+esc(S.idea[g.id])+'»':''}.</li>`).join('')}</ul>`:'<p>Ninguna gerencia ha adoptado una idea todavía. Se marca en cada pitch.</p>'}
- <div class="row" style="margin-top:12px"><button data-a="copy" data-x="res">Copiar resumen</button><span class="k" id="copied"></span></div></div>`}
+ <span class="k">${S.idea[g.id]?'«'+esc(S.idea[g.id])+'» · ':''}Plan del equipo ${(S.sc[g.id]||{}).eq||'–'} de 5${j?' · jurado: '+esc(j.s):''}</span></div><div class="pt">${g.t}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Para cerrar</h3><p class="lead">Cada persona dice el nombre de alguien de su gerencia que no conocía antes de hoy y qué tarea tomó en el plan.</p>
+ <div class="row"><button data-a="copy" data-x="res">Copiar resumen</button><span class="k" id="copied"></span></div></div>`}
 };
 
 function board(){
   const t=G.map(g=>tot(g.id)),mx=Math.max(1,...t);
-  $('board').innerHTML=G.map((g,i)=>{const o=owner(g.id),n=nCrit(g.id);return `<div class="g"><div class="nm">${dot(g.c)} ${esc(g.n)}</div><div class="pt">${t[i]}</div>
+  $('board').innerHTML=G.map((g,i)=>{const j=juryOf(g.id),n=nCrit(g.id);return `<div class="g"><div class="nm">${dot(g.c)} ${esc(g.n)}</div><div class="pt">${t[i]}</div>
   <div class="bar"><i style="width:${t[i]/mx*100}%;background:${g.c}"></i></div>
-  <div class="st">${o?`Resuelve: ${esc(o.s)} · ${n===RUB.length?'evaluada':n?'evaluando':'sin nota'}${S.ad[g.id]?' · adoptada':''}`:'Falta el sorteo'}</div></div>`}).join('');
+  <div class="st">${j?`Jurado: ${esc(j.s)} · ${n===RUB.length?'evaluada':n?'evaluando':'sin nota'}`:'Falta el sorteo'}</div></div>`}).join('');
   $('reset').textContent=S.conf?'¿Seguro? Toca otra vez':'Reiniciar todo';
   $('reset').className=S.conf?'red':'';
 }
@@ -288,22 +275,21 @@ setInterval(()=>{
 },250);
 
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const PRE={problemas:60,entrevista:360,diseno:1200,pitches:180};
+const PRE={problemas:60,diseno:1200,pitches:180};
 const A={
  nav:x=>{S.v=x;S.ed=null;try{if(location.hash!=='#'+x)location.hash=x}catch(e){}if(PRE[x]&&!S.tm.end)S.tm={end:0,left:PRE[x],d:PRE[x]};window.scrollTo(0,0)},
  reset:()=>{if(S.conf){const v=S.v;S=blank();S.v=v}else S.conf=true},
  ed:x=>{S.ed=x||null},
  def:x=>{S.P[x]={...P0[x]}},
- draw:()=>{let a;do{a=shuffle(G.map(g=>g.id))}while(a.some((x,i)=>x===G[i].id));S.pairs=a;S.order=shuffle(G.map(g=>g.id));S.cur=0;S.sc={};S.ad={}},
+ draw:()=>{let a;do{a=shuffle(G.map(g=>g.id))}while(a.some((x,i)=>x===G[i].id));S.jury=a;S.order=shuffle(G.map(g=>g.id));S.cur=0;S.sc={}},
  cur:x=>{S.cur=Math.min(4,Math.max(0,S.cur+(+x)));S.tm={end:0,left:180,d:180}},
  sc:x=>{const[id,c,v]=x.split(':'),o=S.sc[id]||(S.sc[id]={});o[c]===+v?delete o[c]:o[c]=+v},
- ad:x=>{S.ad[x]=!S.ad[x]},
  tgo:()=>{if(S.tm.end){S.tm.left=left();S.tm.end=0}else if(S.tm.left>0)S.tm.end=Date.now()+S.tm.left*1000},
  tset:x=>{S.tm={end:0,left:+x,d:+x}},
  copy:x=>{
   let t;
-  if(x==='pairs')t='IndPulsa · Desafío cruzado\n\n'+S.order.map((id,i)=>{const o=owner(id);return `Pitch ${i+1}: ${gn(id).n} resuelve el problema de ${o.n}\n«${S.P[o.id].q}»\nDato: ${S.P[o.id].d}\nCondición: ${S.P[o.id].r}`}).join('\n\n');
-  else t='IndPulsa · Resultados del desafío cruzado\n\n'+G.map(g=>({...g,t:tot(g.id)})).sort((a,b)=>b.t-a.t).map((g,i)=>`${i+1}º ${g.n}: ${g.t} pts${S.idea[g.id]?' · «'+S.idea[g.id]+'»':''}${owner(g.id)?' (problema de '+owner(g.id).s+')':''}${S.ad[g.id]?' · ADOPTADA':''}`).join('\n');
+  if(x==='order')t='IndPulsa · Desafío de gerencias\n\n'+S.order.map((id,i)=>`Pitch ${i+1}: ${gn(id).n} (jurado: ${juryOf(id).n})\n«${S.P[id].q}»\nDato: ${S.P[id].d}\nCondición: ${S.P[id].r}`).join('\n\n');
+  else t='IndPulsa · Resultados del desafío de gerencias\n\n'+G.map(g=>({...g,t:tot(g.id)})).sort((a,b)=>b.t-a.t).map((g,i)=>`${i+1}º ${g.n}: ${g.t} pts${S.idea[g.id]?' · «'+S.idea[g.id]+'»':''}`).join('\n');
   navigator.clipboard.writeText(t).then(()=>{$('copied').textContent='Copiado'},()=>{$('copied').textContent='No se pudo copiar'});return 1}
 };
 document.addEventListener('click',e=>{
@@ -320,10 +306,10 @@ document.addEventListener('input',e=>{
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views[h]&&h!==S.v){S.v=h;S.ed=null;render()}});
 
 function start(d){
-  let x=d&&d.P?d:null;
+  let x=d&&d.P&&('jury' in d)?d:null;
   if(!x){try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
   S=Object.assign(blank(),x||{});S.conf=false;
-  G.forEach(g=>{const q=S.P[g.id]?.q||'';if(!S.P[g.id]||OLD.some(o=>q.startsWith(o)))S.P[g.id]={...P0[g.id]}});
+  if(!x){try{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o&&o.P)G.forEach(g=>{const p=o.P[g.id];if(p&&p.q&&p.q!==P0[g.id].q&&!/^(El coffee|La encuesta|Cada actividad|Queremos sumar|¿Cómo vendemos|El día anterior|El sponsor|Al final del día|El día 1|Una empresa acepta|Diez minutos|Un CEO|Dos empresas|Un día antes|Los estudiantes)/.test(p.q))S.P[g.id]=p})}catch(e){}}
   const h=location.hash.slice(1);if(views[h])S.v=h;
   render();
 }

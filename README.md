@@ -1,8 +1,8 @@
-# Desafío cruzado de gerencias · IndPulsa 2027
+# Desafío de gerencias · IndPulsa 2027
 
 Juego para la primera reunión del equipo organizador de IndPulsa 2027 (Congreso de Ingeniería, Innovación y Empresas, Facultad de Ingeniería UdeC).
 
-Cada gerencia hace de «empresa» con un problema ficticio y otra gerencia lo resuelve con un pitch de 3 minutos: problema, solución y cómo se organiza el equipo.
+Cada gerencia recibe un problema ficticio de su propia área, se organiza en equipo para resolverlo y presenta un pitch de 3 minutos (problema, solución y equipo) ante otra gerencia sorteada como jurado.
 
 Página: https://matirobotin.github.io/indpulsa-desafio-cruzado/
 
